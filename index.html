@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop-up de Presentaciones Filosofía</title>
+    <style>
+        /* Estilos básicos del cuerpo */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        /* Botón para abrir el Pop-up */
+        .open-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .open-btn:hover {
+            background-color: #34495e;
+        }
+
+        /* Fondo oscuro del Pop-up (Overlay) */
+        .modal-overlay {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor de la ventana emergente */
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Botón de cerrar */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .iframe-container {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        iframe {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="open-btn" onclick="toggleModal()">Ver Presentaciones</button>
+
+    <div class="modal-overlay" id="myModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleModal()">&times;</span>
+            <h2>Análisis de la Retórica</h2>
+            <hr>
+            
+            <div class="iframe-container">
+                <h3>El Gorgias de Platón</h3>
+                <iframe src="https://gamma.app/embed/w2821msb95glvz5" style="width: 100%; height: 450px" allow="fullscreen" title="El Gorgias de Platón: Retórica, Poder y Justicia"></iframe>
+            </div>
+
+            <div class="iframe-container">
+                <h3>La Retórica según Aristóteles</h3>
+                <iframe src="https://gamma.app/embed/t9y5re0ul2rtv83" style="width: 100%; height: 450px" allow="fullscreen" title="La Retórica según Aristóteles"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal() {
+            const modal = document.getElementById('myModal');
+            if (modal.style.display === "flex") {
+                modal.style.display = "none";
+            } else {
+                modal.style.display = "flex";
+            }
+        }
+
+        // Cerrar el modal si se hace clic fuera del contenido blanco
+        window.onclick = function(event) {
+            const modal = document.getElementById('myModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
